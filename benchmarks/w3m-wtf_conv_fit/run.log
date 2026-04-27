@@ -1,0 +1,25 @@
+=================================================================
+==16==ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x55b1ff181c00 in thread T0
+SCARINESS: 40 (bad-free)
+    #0 0x55b1fddaa916 in free /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:52:3
+    #1 0x55b1fdde9d5d in LLVMFuzzerTestOneInput /src/w3m/libwc/../fuzz/fuzz-conv.c:42:13
+    #2 0x55b1fdc9c620 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #3 0x55b1fdc9be45 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #4 0x55b1fdc9d615 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #5 0x55b1fdc9e405 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #6 0x55b1fdc8c716 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #7 0x55b1fdcb8c42 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #8 0x7fc08e3dc082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #9 0x55b1fdc7d88d in _start (out/libfuzzer-address-x86_64/fuzz_conv+0x6088d)
+
+DEDUP_TOKEN: __interceptor_free--LLVMFuzzerTestOneInput--fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long)
+Address 0x55b1ff181c00 is a wild pointer inside of access range of size 0x000000000001.
+SUMMARY: AddressSanitizer: bad-free /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:52:3 in free
+==16==ABORTING
+MS: 3 InsertByte-InsertByte-InsertRepeatedBytes-; base unit: 5dacfaa268bd43d034c1676b088bb85c3b3a1316
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-a48321838333d2648996156325b88cb49d5290df
+stat::number_of_executed_units: 12
+stat::average_exec_per_sec:     0
+stat::new_units_added:          3
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              36

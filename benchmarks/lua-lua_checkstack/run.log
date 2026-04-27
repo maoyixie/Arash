@@ -1,0 +1,33 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==22==ERROR: AddressSanitizer: ABRT on unknown address 0x000000000016 (pc 0x7fa2890ff00b bp 0x7fa289274588 sp 0x7ffef8118260 T0)
+SCARINESS: 10 (signal)
+    #0 0x7fa2890ff00b in raise (/lib/x86_64-linux-gnu/libc.so.6+0x4300b) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #1 0x7fa2890de858 in abort (/lib/x86_64-linux-gnu/libc.so.6+0x22858) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #2 0x7fa2890de728  (/lib/x86_64-linux-gnu/libc.so.6+0x22728) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #3 0x7fa2890effd5 in __assert_fail (/lib/x86_64-linux-gnu/libc.so.6+0x33fd5) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #4 0x559ab4fbba81 in lua_checkstack /src/testdir/build/lua-master/source/lapi.c:114:3
+    #5 0x559ab4fbb690 in LLVMFuzzerTestOneInput /src/testdir/tests/capi/lua_stringtonumber_test.c:35:10
+    #6 0x559ab4e724a0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #7 0x559ab4e71cc5 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #8 0x559ab4e73c52 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:829:7
+    #9 0x559ab4e73f42 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:867:3
+    #10 0x559ab4e6307b in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #11 0x559ab4e8e452 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #12 0x7fa2890e0082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #13 0x559ab4e558fd in _start (out/libfuzzer-address-x86_64/lua_stringtonumber_test+0x958fd)
+
+DEDUP_TOKEN: raise--abort--
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: ABRT (/lib/x86_64-linux-gnu/libc.so.6+0x4300b) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e) in raise
+==22==ABORTING
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x5e,0x2d,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x30,0x9,0xa,0xa,0xff,0xff,0xa,0x30,0x2e,
+^-\377\377\377\377\377\377\377\377\377\377\377\3770\011\012\012\377\377\0120.
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-8229e145a163860257b91f36a85e69f15f51447f
+Base64: Xi3///////////////8wCQoK//8KMC4=
+stat::number_of_executed_units: 536
+stat::average_exec_per_sec:     536
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              60

@@ -1,0 +1,10 @@
+"project": "libsndfile"
+"proj_folder_name_in_docker": "libsndfile"
+"language": "c"
+"sanitizer": "address"
+"commit": "0d3f80b7394368623df558d8ba3fee6348584d4d"
+"of_target_name": "sndfile_fuzzer"
+"of_target_path": "/src/libsndfile/ossfuzz/sndfile_fuzzer.cc"
+"index": 2
+"header_path":
+ - "/src/libsndfile/include"

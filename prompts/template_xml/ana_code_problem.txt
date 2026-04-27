@@ -1,0 +1,12 @@
+###################  CRASH REPORT  ###################
+<log>
+{CRASH_REPORT}
+</log>
+
+###################  RELEVANT CODE SNIPPETS  ###################
+# Fuzz target code and project code are truncated to the first
+# instruction (jump line) seen in the stack trace; only parameters
+# and logic needed to reproduce the transition are kept.
+<code>
+{TRIMMED_CODE}
+</code>

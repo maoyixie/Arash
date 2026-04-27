@@ -1,0 +1,8 @@
+"project": "utf8proc"
+"proj_folder_name_in_docker": "utf8proc"
+"language": "c"
+"sanitizer": "address"
+"commit": "d05ed9ec91b2150b852cd9d59a72a19a47245971"
+"of_target_name": "utf8proc_fuzzer"
+"of_target_path": "/src/utf8proc/test/fuzzer.c"
+"index": 7

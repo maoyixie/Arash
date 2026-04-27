@@ -1,0 +1,8 @@
+"project": "lua"
+"proj_folder_name_in_docker": "lua"
+"language": "c"
+"sanitizer": "address"
+"commit": "412e9a4d952d47631feddfa4ec25a520ec75b103"
+"of_target_name": "lua_stringtonumber_test"
+"of_target_path": "/src/testdir/tests/capi/lua_stringtonumber_test.c"
+"index": 4

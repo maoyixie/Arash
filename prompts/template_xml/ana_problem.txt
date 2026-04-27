@@ -1,0 +1,9 @@
+###################  CRASH REPORT  ###################
+<log>
+{CRASH_REPORT}
+</log>
+
+###################  FUZZ TARGET CODE  ###################
+<code>
+{FUZZ_TARGET_CODE}
+</code>

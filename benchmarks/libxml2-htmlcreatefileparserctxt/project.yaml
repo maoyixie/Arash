@@ -1,0 +1,10 @@
+"project": "libxml2"
+"proj_folder_name_in_docker": "libxml2"
+"language": "c++"
+"sanitizer": "address"
+"commit": "169857ad264e51d9b34d7119d2e2e006e35e60c2"
+"of_target_name": "regexp"
+"of_target_path": "/src/libxml2/fuzz/regexp.c"
+"index": 10
+"header_path": 
+  - "/src/libxml2/include" 

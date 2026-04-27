@@ -1,0 +1,44 @@
+To diagnose the crash, you can issue GDB commands one at a time and I’ll return each command’s output.
+
+###################  INTERACTIVE GDB PROTOCOL  ###################
+• The binary is already loaded with 'gdb /out/{TARGET_NAME}'
+  You are **inside the GDB session**, not a shell.
+• The crash-triggering testcase is located at '/artifact/testcase'.
+• **One** GDB command per message.
+• Every message you send must contain exactly two XML blocks:
+  <reason>
+  Brief explanation of why you need this command
+  </reason>
+  <gdb>
+  single-line GDB command
+  </gdb>
+
+###################  EXPECTED ASSISTANT RESPONSE FORMAT  ###################
+<gdb_command>
+the command just executed
+</gdb_command>
+<gdb_output>
+stdout
+</gdb_output>
+<stderr>
+stderr (omit content if empty)
+</stderr>
+
+###################  SESSION RULES  ###################
+1. Do **NOT** run 'gdb /out/{TARGET_NAME}' again or issue any shell commands.
+2. Do **NOT** compile or run code outside of GDB.
+3. Do **NOT** use 'run < /artifact/testcase' or 'run -- /artifact/testcase' — always use 'run -runs=1 /artifact/testcase' to execute the crash input exactly once.
+4. No Markdown code fences (```), only the XML tags defined above.
+5. When you have enough information to decide the root cause, output:
+  <reasoning>
+  • bullet 1
+  • bullet 2
+  • bullet 3 (omit if not needed)
+  </reasoning>
+  <conclusion>
+  TARGET_BUG or PROJECT_BUG
+  </conclusion>
+  <analysis_and_suggestion>
+  ▸ Faulty statement: quote the originating fault statement from the guilty side (TARGET_BUG → fuzz target; PROJECT_BUG → project code), NOT the crash-site. State the violated precondition. (≤4 lines)
+  ▸ Fix suggestion for the faulty side. (≤4 lines)
+  </analysis_and_suggestion>

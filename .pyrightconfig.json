@@ -1,0 +1,11 @@
+{
+    "exclude": [
+      ".vscode/",
+      ".venv/",
+      "venv/",
+      "requirements.txt",
+      "benchmarks_final/",
+      "benchmarks_ofg/",
+      "benchmarks_pf/"
+    ]
+  }

@@ -1,0 +1,13 @@
+"project": "dbus-broker"
+"proj_folder_name_in_docker": "dbus-broker"
+"language": "c"
+"sanitizer": "address"
+"commit": "be2875131bd717afc759e3bf5ba4547992ffdb9c"
+"of_target_name": "fuzz-message"
+"of_target_path": "/src/fuzz-message.c"
+"index": 9
+"header_path": 
+  - "src"
+  - " subprojects/libcstdaux-*/src"
+"extra_compile_flag": 
+  - "-D_GNU_SOURCE"

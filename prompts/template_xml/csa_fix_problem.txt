@@ -1,0 +1,27 @@
+###################  FUZZ TARGET CODE  ###################
+<code>
+{FUZZ_TARGET_CODE}
+</code>
+
+###################  CRASH REPORT  ###################
+<log>
+{CRASH_REPORT}
+</log>
+
+###################  CLANG STATIC ANALYSIS  ###################
+<log>
+{FILTERED_CSA_REPORT}
+</log>
+
+###################  REMINDER  ###################
+1. Do **NOT** use 'strndup'.
+2. If clang flags fuzzer.FreeMisuse:
+    • Never pass a pointer to free() unless it is the exact value returned by a malloc‑family call; library‑returned aliases or internal buffers should only be released with their own API, if any.
+    • If an API can advance or overwrite a heap pointer, save the original base address first and call free() only on that saved base.
+3. No Markdown code fences (```), only the XML tags defined above.
+4. Output only **fixed and complete fuzz target code**, and **wrap entire code inside a single pair of <code></code> tags**, like this:
+    <code>
+    int foo() {
+    return 42;
+    }
+    </code>

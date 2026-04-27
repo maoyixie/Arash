@@ -1,0 +1,14 @@
+"project": "bluez"
+"language": "c"
+"sanitizer": "address"
+"commit": "822037fe74503fe87c3dc0b11dc69f2e9efa2376"
+"of_target_name": "fuzz_textfile"
+"of_target_path": "/src/fuzz_textfile.c"
+"index": 3
+"header_path": 
+  - "."
+  - "./src"
+  - "./lib"
+  - "./gobex"
+  - "/usr/local/include/glib-2.0/"
+  - "/src/glib/_build/glib/"

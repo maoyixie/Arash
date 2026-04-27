@@ -1,0 +1,9 @@
+"project": "libplist"
+"language": "c++"
+"sanitizer": "address"
+"commit": "c46afc87ad605936ebcb6c03d3f309f818fd6f09"
+"of_target_name": "bplist_fuzzer"
+"of_target_path": "/src/libplist/fuzz/bplist_fuzzer.cc"
+"index": 2
+"header_path": 
+  - "/src/libplist/include"

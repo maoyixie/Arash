@@ -1,0 +1,10 @@
+"project": "hunspell"
+"proj_folder_name_in_docker": "hunspell"
+"language": "c++"
+"sanitizer": "address"
+"commit": "dc3352f8879d558d490bbff1c2562cf486e4e904"
+"of_target_name": "affdicfuzzer"
+"of_target_path": "/src/hunspell/src/tools/affdicfuzzer.cxx"
+"index": 1
+"header_path": 
+  - "./src/"

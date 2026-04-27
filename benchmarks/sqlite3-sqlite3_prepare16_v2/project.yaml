@@ -1,0 +1,9 @@
+"project": "sqlite3"
+"language": "c++"
+"sanitizer": "address"
+"commit": "b021399a6e93afbb3368a5ae94c0f29c97ec6603bf9a5b7f86ca63c94590c2c3"
+"of_target_name": "ossfuzz"
+"of_target_path": "/src/sqlite3/test/ossfuzz.c"
+"index": 1
+"header_path": 
+  - "."

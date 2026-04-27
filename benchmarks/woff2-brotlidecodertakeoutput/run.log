@@ -1,0 +1,40 @@
+=================================================================
+==22==ERROR: AddressSanitizer: attempting free on address which was not malloc()-ed: 0x51900001ef8c in thread T0
+SCARINESS: 40 (bad-free)
+    #0 0x55747735ce16 in free /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:52:3
+    #1 0x55747739c9f7 in LLVMFuzzerTestOneInput /src/woff2/src/convert_woff2ttf_fuzzer_new_entry.cc:40:5
+    #2 0x5574772512e0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #3 0x557477250b05 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #4 0x5574772522e5 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #5 0x557477253075 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #6 0x557477241ebb in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #7 0x55747726d292 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #8 0x7fa4c3379082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #9 0x55747723473d in _start (out/libfuzzer-address-x86_64/convert_woff2ttf_fuzzer_new_entry+0x4473d)
+
+DEDUP_TOKEN: __interceptor_free--LLVMFuzzerTestOneInput--fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long)
+0x51900001ef8c is located 12 bytes inside of 900-byte region [0x51900001ef80,0x51900001f304)
+allocated by thread T0 here:
+    #0 0x55747735d0af in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3
+    #1 0x55747739c9a5 in LLVMFuzzerTestOneInput /src/woff2/src/convert_woff2ttf_fuzzer_new_entry.cc:19:33
+    #2 0x5574772512e0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #3 0x557477250b05 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #4 0x5574772522e5 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #5 0x557477253075 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #6 0x557477241ebb in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #7 0x55747726d292 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #8 0x7fa4c3379082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+
+DEDUP_TOKEN: __interceptor_malloc--LLVMFuzzerTestOneInput--fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long)
+SUMMARY: AddressSanitizer: bad-free /src/woff2/src/convert_woff2ttf_fuzzer_new_entry.cc:40:5 in LLVMFuzzerTestOneInput
+==22==ABORTING
+MS: 1 CMP- DE: "\001\037"-; base unit: 237c909960a81257eebed51a80219d294dcc9f0c
+0x20,0x1,0x1f,0x1,0x0,0x0,0x0,0x0,0x1,0x0,0x0,0x4,0x43,0xb5,0xc7,
+ \001\037\001\000\000\000\000\001\000\000\004C\265\307
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-8098a3f17e9d2f22f68b63eb3cd8eb7b47a848a8
+Base64: IAEfAQAAAAABAAAEQ7XH
+stat::number_of_executed_units: 564
+stat::average_exec_per_sec:     0
+stat::new_units_added:          54
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              53

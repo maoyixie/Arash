@@ -1,0 +1,16 @@
+"project": "clib"
+"proj_folder_name_in_docker": "clib"
+"language": "c"
+"sanitizer": "address"
+"commit": "5f85b725d78297ad2beae4ae353ac21cd89cd6d8"
+"of_target_name": "fuzz_manifest"
+"of_target_path": "/src/clib/test/fuzzing/fuzz_manifest.c"
+"index": 1
+"extra_compile_flag": 
+  - "-U__STRICT_ANSI__"
+  - "-DHAVE_PTHREADS=1"
+  - "-pthread"
+"header_path": 
+  - "/src/clib/asprintf"
+  - "/src/clib/deps/"
+  - "/src/clib/deps/asprintf"

@@ -1,0 +1,34 @@
+=================================================================
+==14==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000008 (pc 0x561088d0f493 bp 0x7ffc00f94150 sp 0x7ffc00f940a0 T0)
+==17==The signal is caused by a READ memory access.
+==17==Hint: address points to the zero page.
+SCARINESS: 10 (null-deref)
+    #0 0x561088d0f493 in read_packet /src/bluez/gobex/gobex.c:1305:42
+    #1 0x561088d0fee4 in incoming_data /src/bluez/gobex/gobex.c:1356:7
+    #2 0x561088d2d764 in g_main_dispatch /src/glib/_build/../glib/gmain.c:3524:27
+    #3 0x561088d2d764 in g_main_context_dispatch_unlocked /src/glib/_build/../glib/gmain.c:4375:7
+    #4 0x561088d2db96 in g_main_context_iterate_unlocked /src/glib/_build/../glib/gmain.c:4440:5
+    #5 0x561088d2dc45 in g_main_context_iteration /src/glib/_build/../glib/gmain.c:4505:12
+    #6 0x561088cfce38 in LLVMFuzzerTestOneInput /src/fuzz_textfile.c:68:9
+    #7 0x561088bb1710 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #8 0x561088bb0f35 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #9 0x561088bb2715 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #10 0x561088bb34a5 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #11 0x561088ba22eb in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #12 0x561088bcd6c2 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #13 0x7ffb30be7082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)
+    #14 0x561088b94b6d in _start (out/libfuzzer-address-x86_64/fuzz_textfile+0x62b6d)
+
+DEDUP_TOKEN: read_packet--incoming_data--g_main_dispatch
+SUMMARY: AddressSanitizer can not provide additional info.
+
+MS: 1 ChangeBit-; base unit: f8aa23a0980a8fb3abdfc62bf6942c408ca37175
+0x2b,0xd1,0xd1,0xda,0xff,0xff,0xff,0xff,0x7f,0xff,0xff,0xff,0x0,0x0,0x0,0x0,0xff,0xff,0x0,0x12,0xff,0x81,0x81,0x81,0x81,0x81,0x81,0x81,0x81,0x81,0x81,0x81,0x81,0x81,0xd1,
++\321\321\332\377\377\377\377\177\377\377\377\000\000\000\000\377\377\000\022\377\201\201\201\201\201\201\201\201\201\201\201\201\201\321
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-cd8a1f3be3d225b58e935be3af9556489471d680
+Base64: K9HR2v////9/////AAAAAP//ABL/gYGBgYGBgYGBgYGBgdE=
+stat::number_of_executed_units: 23039
+stat::average_exec_per_sec:     5759
+stat::new_units_added:          256
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              47

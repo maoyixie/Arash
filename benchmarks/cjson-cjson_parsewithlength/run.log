@@ -1,0 +1,75 @@
+=================================================================
+==14==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x60200002d837 at pc 0x00000057b219 bp 0x7ffdc1c53d00 sp 0x7ffdc1c53cf8
+READ of size 1 at 0x60200002d837 thread T0
+SCARINESS: 12 (1-byte-read-heap-buffer-overflow)
+    #0 0x57b218 in parse_string /src/cjson/cJSON.c:781:9
+    #1 0x56e91b in parse_object /src/cjson/cJSON.c:1660:14
+    #2 0x56e91b in parse_value /src/cjson/cJSON.c:1360:16
+    #3 0x56d297 in cJSON_ParseWithLengthOpts /src/cjson/cJSON.c:1120:10
+    #4 0x56f423 in cJSON_ParseWithLength /src/cjson/cJSON.c:1182:12
+    #5 0x56c3bf in LLVMFuzzerTestOneInput /src/cjson/fuzzing/jcc-corrected-cjson_read_fuzzer.c:9:19
+    #6 0x43ddd3 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:611:15
+    #7 0x43d5ba in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:514:3
+    #8 0x43ec89 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:757:19
+    #9 0x43f955 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector&lt;fuzzer::SizedFile, std::__Fuzzer::allocator&lt;fuzzer::SizedFile&gt; &gt;&amp;) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:895:5
+    #10 0x42ecbf in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:912:6
+    #11 0x458312 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #12 0x7f69c3935082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: e678fe54a5d2c2092f8e47eb0b33105e380f7340)
+    #13 0x41f6fd in _start (out/libfuzzer-address-x86_64/cjson_read_fuzzer+0x41f6fd)
+
+DEDUP_TOKEN: parse_string--parse_object--parse_value
+0x60200002d837 is located 0 bytes to the right of 7-byte region [0x60200002d830,0x60200002d837)
+allocated by thread T0 here:
+    #0 0x52ef66 in __interceptor_malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:69:3
+    #1 0x4ad967 in operator new(unsigned long) cxa_noexception.cpp
+    #2 0x43d5ba in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:514:3
+    #3 0x43ec89 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:757:19
+    #4 0x43f955 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector&lt;fuzzer::SizedFile, std::__Fuzzer::allocator&lt;fuzzer::SizedFile&gt; &gt;&amp;) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:895:5
+    #5 0x42ecbf in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:912:6
+    #6 0x458312 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #7 0x7f69c3935082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: e678fe54a5d2c2092f8e47eb0b33105e380f7340)
+
+DEDUP_TOKEN: __interceptor_malloc--operator new(unsigned long)--fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*)
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/cjson/cJSON.c:781:9 in parse_string
+Shadow bytes around the buggy address:
+  0x0c047fffdab0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fffdac0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fffdad0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fffdae0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x0c047fffdaf0: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=&gt;0x0c047fffdb00: fa fa 03 fa fa fa[07]fa fa fa fd fd fa fa 04 fa
+  0x0c047fffdb10: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fa
+  0x0c047fffdb20: fa fa fd fa fa fa fd fd fa fa fd fa fa fa fd fa
+  0x0c047fffdb30: fa fa fd fd fa fa fd fd fa fa fd fd fa fa fd fd
+  0x0c047fffdb40: fa fa fd fd fa fa fd fd fa fa fd fa fa fa fd fd
+  0x0c047fffdb50: fa fa fd fd fa fa fd fd fa fa fd fa fa fa fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==14==ABORTING
+MS: 1 EraseBytes-; base unit: ca9b6e7c80f525666db2b9e63bfd4449b52bc050
+0x7b,0x22,0x31,0x22,0x3a,0x31,0x2c,
+{\&#34;1\&#34;:1,
+artifact_prefix=&#39;./&#39;; Test unit written to ./crash-7824f838a3b03af0e7654f4c69636502aac1e044
+Base64: eyIxIjoxLA==
+stat::number_of_executed_units: 30740
+stat::average_exec_per_sec:     0
+stat::new_units_added:          758
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              59

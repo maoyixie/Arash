@@ -1,0 +1,15 @@
+"project": "libbpf"
+"proj_folder_name_in_docker": "libbpf"
+"language": "c"
+"sanitizer": "address"
+"commit": "c5f22aca0f3aa855daa159b2777472b35e721804"
+"of_target_name": "bpf-object-fuzzer"
+"of_target_path": "/src/libbpf/fuzz/bpf-object-fuzzer.c"
+"index": 6
+"header_path": 
+  - "src" 
+  - "include"
+  - "include/uapi"
+"extra_compile_flag": 
+  - "-D_LARGEFILE64_SOURCE"
+  - "-D_FILE_OFFSET_BITS=64"

@@ -1,0 +1,67 @@
+=================================================================
+==17==ERROR: AddressSanitizer: stack-buffer-underflow on address 0x7faad8f51e1f at pc 0x5648d1f36fb7 bp 0x7ffede551b50 sp 0x7ffede551b48
+READ of size 1 at 0x7faad8f51e1f thread T0
+SCARINESS: 27 (1-byte-read-stack-buffer-underflow)
+    #0 0x5648d1f36fb6 in gf_isom_fdm_new_temp /src/gpac/src/isomedia/data_map.c:360:8
+    #1 0x5648d1f354e7 in LLVMFuzzerTestOneInput /src/gpac/testsuite/oss-fuzzers/fuzz_m2ts_probe.c:14:21
+    #2 0x5648d1de7d60 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #3 0x5648d1de7585 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #4 0x5648d1de8d55 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #5 0x5648d1de9b45 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #6 0x5648d1dd7e56 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #7 0x5648d1e04382 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #8 0x7faad93b2082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #9 0x5648d1dc8fcd in _start (out/libfuzzer-address-x86_64/fuzz_m2ts_probe+0x879fcd)
+
+DEDUP_TOKEN: gf_isom_fdm_new_temp--LLVMFuzzerTestOneInput--fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long)
+Address 0x7faad8f51e1f is located in stack of thread T0 at offset 31 in frame
+    #0 0x5648d1f3537f in LLVMFuzzerTestOneInput /src/gpac/testsuite/oss-fuzzers/fuzz_m2ts_probe.c:6
+
+DEDUP_TOKEN: LLVMFuzzerTestOneInput
+  This frame has 1 object(s):
+    [32, 288) 'sPath' (line 11) <== Memory access at offset 31 underflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-underflow /src/gpac/src/isomedia/data_map.c:360:8 in gf_isom_fdm_new_temp
+Shadow bytes around the buggy address:
+  0x7faad8f51b80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7faad8f51c00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7faad8f51c80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7faad8f51d00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7faad8f51d80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0x7faad8f51e00: f1 f1 f1[f1]00 00 00 00 00 00 00 00 00 00 00 00
+  0x7faad8f51e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7faad8f51f00: 00 00 00 00 f3 f3 f3 f3 f3 f3 f3 f3 00 00 00 00
+  0x7faad8f51f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7faad8f52000: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7faad8f52080: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==17==ABORTING
+MS: 3 CopyPart-ChangeByte-InsertRepeatedBytes-; base unit: adc83b19e793491b1c6ea0fd8b46cd9f32e592fc
+0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x7d,0xa,
+\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000}\012
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-04014cb1521375713ad54e0cf80796ea52c98845
+Base64: AAAAAAAAAAAAAAAAAAAAAAAAAH0K
+stat::number_of_executed_units: 83
+stat::average_exec_per_sec:     83
+stat::new_units_added:          1
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              60

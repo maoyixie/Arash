@@ -1,0 +1,11 @@
+"project": "liblouis"
+"proj_folder_name_in_docker": "liblouis"
+"language": "c"
+"sanitizer": "address"
+"commit": "61b3e3f0193b8e1383bf525eb282389957de6da6"
+"of_target_name": "table_fuzzer"
+"of_target_path": "/src/liblouis/tests/fuzzing/table_fuzzer.cc"
+"index": 3
+"header_path": 
+  - "/src/liblouis" 
+  - "/src/liblouis/liblouis"

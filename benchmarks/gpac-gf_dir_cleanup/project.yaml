@@ -1,0 +1,12 @@
+"project": "gpac"
+"language": "c"
+"sanitizer": "address"
+"commit": "6da37dcc6827649637485417f0e3a79de9667be0"
+"of_target_name": "fuzz_m2ts_probe"
+"of_target_path": "/src/gpac/testsuite/oss-fuzzers/fuzz_m2ts_probe.c"
+"index": 3
+"header_path": 
+  - "./"
+  - "./include"
+"extra_compile_flag": 
+  - "-DGPAC_HAVE_CONFIG_H"

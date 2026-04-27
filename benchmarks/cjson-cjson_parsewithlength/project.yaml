@@ -1,0 +1,9 @@
+"project": "cjson"
+"language": "c++"
+"sanitizer": "address"
+"commit": "87d8f0961a01bf09bef98ff89bae9fdec42181ee"
+"of_target_name": "cjson_read_fuzzer"
+"of_target_path": "/src/cjson/fuzzing/cjson_read_fuzzer.c"
+"index": 3
+"header_path": 
+  - "/src/cjson"

@@ -1,0 +1,29 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==18==ERROR: AddressSanitizer: SEGV on unknown address 0x7f63280806c0 (pc 0x55f3ca0cdd30 bp 0x7ffe81219730 sp 0x7ffe81218d40 T0)
+==18==The signal is caused by a READ memory access.
+SCARINESS: 20 (wild-addr-read)
+    #0 0x55f3ca0cdd30 in highbd_dr_prediction_z1_4xN_internal_avx2 /src/aom/aom_dsp/x86/intrapred_avx2.c:1080:15
+    #1 0x55f3ca0cdd30 in highbd_dr_prediction_z3_16x4_avx2 /src/aom/aom_dsp/x86/intrapred_avx2.c:3079:5
+    #2 0x55f3ca0cdd30 in av1_highbd_dr_prediction_z3_avx2 /src/aom/aom_dsp/x86/intrapred_avx2.c:3434:13
+    #3 0x55f3ca08e004 in LLVMFuzzerTestOneInput /src/aom/examples/av1_dec_fuzzer.cc:53:5
+    #4 0x55f3c9f422e0 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #5 0x55f3c9f41b05 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #6 0x55f3c9f432e5 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #7 0x55f3c9f44075 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #8 0x55f3c9f32ebb in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #9 0x55f3c9f5e292 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #10 0x7f64287f7082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #11 0x55f3c9f2573d in _start (out/libfuzzer-address-x86_64/av1_dec_fuzzer+0x4573d)
+
+DEDUP_TOKEN: highbd_dr_prediction_z1_4xN_internal_avx2--highbd_dr_prediction_z3_16x4_avx2--av1_highbd_dr_prediction_z3_avx2
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /src/aom/aom_dsp/x86/intrapred_avx2.c:1080:15 in highbd_dr_prediction_z1_4xN_internal_avx2
+==18==ABORTING
+MS: 5 ManualDict-PersAutoDict-CMP-InsertByte-InsertRepeatedBytes- DE: "DKIF\000\000"-"DKIF\000\000"-"\377\377\377\000"-; base unit: ea410d91e0800f2e131aac516c66de488f1293dd
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-1d98c7b2975714b762da4b54b831e446049534ff
+stat::number_of_executed_units: 1672
+stat::average_exec_per_sec:     1672
+stat::new_units_added:          41
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              62

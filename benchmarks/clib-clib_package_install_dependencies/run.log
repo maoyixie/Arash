@@ -1,0 +1,31 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==21==ERROR: AddressSanitizer: SEGV on unknown address 0x55809788c88b (pc 0x7f3ff6008bc6 bp 0x55809788c88b sp 0x7ffebc5930c0 T0)
+==21==The signal is caused by a WRITE memory access.
+SCARINESS: 30 (wild-addr-write)
+    #0 0x7f3ff6008bc6  (/lib/x86_64-linux-gnu/libc.so.6+0x62bc6) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #1 0x7f3ff60bb925 in mkdtemp (/lib/x86_64-linux-gnu/libc.so.6+0x115925) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #2 0x558097846de2 in LLVMFuzzerTestOneInput /src/clib/test/fuzzing/fuzz_manifest.c:25:23
+    #3 0x5580976f9650 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #4 0x5580976f8e75 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #5 0x5580976fa645 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #6 0x5580976fb435 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #7 0x5580976e9746 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #8 0x558097715c72 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #9 0x7f3ff5fca082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #10 0x5580976da8bd in _start (out/libfuzzer-address-x86_64/fuzz_manifest+0x528bd)
+
+DEDUP_TOKEN: mkdtemp--LLVMFuzzerTestOneInput
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/lib/x86_64-linux-gnu/libc.so.6+0x62bc6) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e) 
+==21==ABORTING
+MS: 2 ShuffleBytes-ChangeByte-; base unit: a8cd8859dc9672d345e0563586ec7d259d914f38
+0x7b,0xa,0x7d,
+{\012}
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-dff8a1731f59ccad056b346102d1e1d014b843f3
+Base64: ewp9
+stat::number_of_executed_units: 18068
+stat::average_exec_per_sec:     18068
+stat::new_units_added:          337
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              58

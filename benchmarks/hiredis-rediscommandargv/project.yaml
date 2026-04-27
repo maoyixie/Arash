@@ -1,0 +1,12 @@
+"project": "hiredis"
+"proj_folder_name_in_docker": "hiredis"
+"language": "c"
+"sanitizer": "address"
+"commit": "8d8703ee6149ffd3b38cebedd71ad8d1fac63cc7"
+"of_target_name": "format_command_fuzzer"
+"of_target_path": "/src/hiredis/fuzzing/format_command_fuzzer.c"
+"index": 1
+"header_path": 
+  - "./"
+"extra_compile_flag": 
+  - "-pedantic"

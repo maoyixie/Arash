@@ -1,0 +1,32 @@
+# Adds a pre-push hook to automatically format and lint code.
+
+# Define the hook script content.
+HOOK_SCRIPT='#!/bin/sh
+# A pre-push hook to format and lint code.
+
+# Run the format and lint script.
+.github/helper/presubmit
+
+# Capture the exit status of the format script.
+STATUS=$?
+
+# Check if the script passed (exit status 0).
+if [ $STATUS -eq 0 ]; then
+  echo "Code formatted and linted successfully."
+  exit 0
+else
+  echo "Formatting or linting errors, please fix them before pushing."
+  exit 1
+fi'
+
+# Path to the pre-push hook.
+HOOK_PATH="$(git rev-parse --show-toplevel)/.git/hooks/pre-push"
+
+# Write the hook script to the pre-push file.
+echo "$HOOK_SCRIPT" > "$HOOK_PATH"
+
+# Make the pre-push hook executable.
+chmod +x "$HOOK_PATH"
+
+# Confirm the creation of the hook.
+echo "Pre-push hook created successfully."

@@ -1,0 +1,11 @@
+"project": "libyaml"
+"proj_folder_name_in_docker": "libyaml"
+"language": "c++"
+"sanitizer": "address"
+"commit": "840b65c40675e2d06bf40405ad3f12dec7f35923"
+"of_target_name": "libyaml_emitter_fuzzer"
+"of_target_path": "/src/libyaml_emitter_fuzzer.c"
+"index": 6
+"header_path": 
+  - "$SRC"
+  - "include"

@@ -1,0 +1,38 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==18==ERROR: AddressSanitizer: ABRT on unknown address 0x000000000012 (pc 0x7fa7136f000b bp 0x7fffa0f8a830 sp 0x7fffa0f8a5e0 T0)
+SCARINESS: 10 (signal)
+    #0 0x7fa7136f000b in raise (/lib/x86_64-linux-gnu/libc.so.6+0x4300b) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)
+    #1 0x7fa7136cf858 in abort (/lib/x86_64-linux-gnu/libc.so.6+0x22858) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)
+    #2 0x55b4c7b44e22 in igraph_abort /src/igraph/src/core/error.c:72:5
+    #3 0x55b4c7b44e6d in igraph_fatal_handler_abort /src/igraph/src/core/error.c:549:5
+    #4 0x55b4c7b44fd9 in igraph_fatal /src/igraph/src/core/error.c:571:9
+    #5 0x55b4c7c567a0 in s_stop /src/igraph/vendor/f2c/s_stop.c:24:2
+    #6 0x55b4c7c38017 in igraphxerbla_ /src/igraph/vendor/lapack/xerbla.c:122:5
+    #7 0x55b4c7c1845a in igraphdlascl_ /src/igraph/vendor/lapack/dlascl.c:244:2
+    #8 0x55b4c7bffb84 in igraphdsaitr_ /src/igraph/vendor/lapack/dsaitr.c:534:2
+    #9 0x55b4c7bfb3fa in igraphdsaup2_ /src/igraph/vendor/lapack/dsaup2.c:457:5
+    #10 0x55b4c7bf912a in igraphdsaupd_ /src/igraph/vendor/lapack/dsaupd.c:706:5
+    #11 0x55b4c7bb8a64 in igraph_arpack_rssolve /src/igraph/src/linalg/arpack.c:1073:9
+    #12 0x55b4c7b715c8 in igraph_sparsemat_arpack_rssolve /src/igraph/src/core/sparsemat.c:1762:9
+    #13 0x55b4c7b4466c in LLVMFuzzerTestOneInput /src/igraph/./fuzzing/read_graphdb.cpp:97:5
+    #14 0x55b4c79f8470 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #15 0x55b4c79f7c95 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #16 0x55b4c79f9c22 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:829:7
+    #17 0x55b4c79f9f12 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:867:3
+    #18 0x55b4c79e904b in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #19 0x55b4c7a14422 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #20 0x7fa7136d1082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d)
+    #21 0x55b4c79db8cd in _start (out/libfuzzer-address-x86_64/read_graphdb+0xba8cd)
+
+DEDUP_TOKEN: raise--abort--igraph_abort
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: ABRT (/lib/x86_64-linux-gnu/libc.so.6+0x4300b) (BuildId: 5792732f783158c66fb4f3756458ca24e46e827d) in raise
+==18==ABORTING
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-6151bdc8909d0d79013373e96e7f4173adee0c8b
+stat::number_of_executed_units: 46
+stat::average_exec_per_sec:     0
+stat::new_units_added:          0
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              40

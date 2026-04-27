@@ -1,0 +1,11 @@
+"project": "cpuinfo"
+"proj_folder_name_in_docker": "cpuinfo"
+"language": "c"
+"sanitizer": "address"
+"commit": "7215904fd2a29f6771af6b6e81822641fff3ded2"
+"of_target_name": "fuzz_cpuinfo"
+"of_target_path": "/src/fuzz_cpuinfo.c"
+"index": 10
+"header_path": 
+  - "/src/cpuinfo/src"
+  - "/src/cpuinfo/include"

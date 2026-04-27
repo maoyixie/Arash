@@ -1,0 +1,12 @@
+"project": "lighttpd"
+"proj_folder_name_in_docker": "lighttpd1.4"
+"language": "c"
+"sanitizer": "address"
+"commit": "154df56d60c2ea4af767eb9aff7d2122760ba5c9"
+"of_target_name": "fuzz_burl"
+"of_target_path": "/src/fuzz_burl.c"
+"index": 4
+"header_path": 
+  - "."
+  - "../include"
+  - "./src"

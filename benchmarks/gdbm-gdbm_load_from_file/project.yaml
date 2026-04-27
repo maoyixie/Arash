@@ -1,0 +1,11 @@
+"project": "gdbm"
+"language": "c"
+"sanitizer": "address"
+"commit": "	3e63a788d4c7b5cb1173937118135c2bcca35a02"
+"of_target_name": "gdbm_fuzzer"
+"of_target_path": "/src/gdbm/fuzz/gdbm_fuzzer.c"
+"index": 2
+"header_path": 
+  - "/src/gdbm"
+  - "/src/gdbm/src"
+  - "/src/gdbm/tools"

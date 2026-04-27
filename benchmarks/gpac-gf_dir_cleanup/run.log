@@ -1,0 +1,74 @@
+=================================================================
+==17==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fd7b10d88df at pc 0x562f728e2793 bp 0x7ffc48aa06f0 sp 0x7ffc48aa06e8
+READ of size 1 at 0x7fd7b10d88df thread T0
+SCARINESS: 27 (1-byte-read-stack-buffer-overflow)
+    #0 0x562f728e2792 in gf_enum_directory /src/gpac/src/utils/os_file.c:772:6
+    #1 0x562f728e19c7 in gf_dir_cleanup /src/gpac/src/utils/os_file.c:191:2
+    #2 0x562f728e13fe in LLVMFuzzerTestOneInput /src/gpac/testsuite/oss-fuzzers/fuzz_m2ts_probe.c:23:5
+    #3 0x562f72793d60 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #4 0x562f72793585 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #5 0x562f72794d55 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #6 0x562f72795b45 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #7 0x562f72783e56 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #8 0x562f727b0382 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #9 0x7fd7b180d082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #10 0x562f72774fcd in _start (out/libfuzzer-address-x86_64/fuzz_m2ts_probe+0x879fcd)
+
+DEDUP_TOKEN: gf_enum_directory--gf_dir_cleanup--LLVMFuzzerTestOneInput
+Address 0x7fd7b10d88df is located in stack of thread T0 at offset 4319 in frame
+    #0 0x562f728e1a8f in gf_enum_directory /src/gpac/src/utils/os_file.c:654
+
+DEDUP_TOKEN: gf_enum_directory
+  This frame has 7 object(s):
+    [32, 4128) 'item_path' (line 658)
+    [4256, 4288) 'file_info' (line 660)
+    [4320, 8416) 'path' (line 674) <== Memory access at offset 4319 underflows this variable
+    [8544, 8688) 'st' (line 683)
+    [8752, 8782) 'ext' (line 845)
+    [8816, 8872) '_t'
+    [8912, 9056) 'st_parent' (line 909)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /src/gpac/src/utils/os_file.c:772:6 in gf_enum_directory
+Shadow bytes around the buggy address:
+  0x7fd7b10d8600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8800: 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+=>0x7fd7b10d8880: f2 f2 f2 f2 00 00 00 00 f2 f2 f2[f2]00 00 00 00
+  0x7fd7b10d8900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7fd7b10d8b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==17==ABORTING
+MS: 5 CrossOver-ShuffleBytes-ShuffleBytes-CMP-InsertRepeatedBytes- DE: "\000\000"-; base unit: adc83b19e793491b1c6ea0fd8b46cd9f32e592fc
+0x0,0x0,0xa,0xa,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,0xd2,
+\000\000\012\012\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322\322
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-1cdcbe71c0517d42223bbe7b431f52e796ce9206
+Base64: AAAKCtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0g==
+stat::number_of_executed_units: 66
+stat::average_exec_per_sec:     0
+stat::new_units_added:          4
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              55

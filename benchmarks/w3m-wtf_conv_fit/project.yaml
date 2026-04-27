@@ -1,0 +1,14 @@
+"project": "w3m"
+"proj_folder_name_in_docker": "w3m"
+"language": "c"
+"sanitizer": "address"
+"commit": "ee66aabc3987000c2851bce6ade4dcbb0b037d81"
+"of_target_name": "fuzz_conv"
+"of_target_path": "/src/w3m/fuzz/fuzz-conv.c"
+"index": 1
+"extra_compile_flag": 
+  - "-DUSE_UNICODE"
+  - "-DHAVE_CONFIG_H"
+"header_path": 
+  - "/src/w3m/libwc" 
+  - "/src/w3m"

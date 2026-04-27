@@ -1,0 +1,23 @@
+"project": "fribidi"
+"proj_folder_name_in_docker": "fribidi"
+"language": "c"
+"sanitizer": "address"
+"commit": "3826589ea556da613bd42742a169789469e8b635"
+"of_target_name": "fribidi-fuzzer"
+"of_target_path": "/src/fribidi/bin/fribidi-fuzzer.cc"
+"extra_compile_flag": 
+  - "-DFUZZING_BUILD_MODE_UNSAFE_FOR_PRODUCTION"
+  - "-DHAVE_CONFIG_H"
+"index": 2
+"header_path": 
+  - "bin/51a1f05@@fribidi-fuzzer@exe"
+  - "bin"
+  - "../../src/fribidi/bin"
+  - "."
+  - "../../src/fribidi"
+  - "lib"
+  - "../../src/fribidi/lib"
+  - "gen.tab"
+  - "../../src/fribidi/gen.tab"
+  - "/work/build/gen.tab"
+  - "/work/build/lib"

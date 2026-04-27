@@ -1,0 +1,71 @@
+=================================================================
+==18==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x50300000e091 at pc 0x55b570e7d289 bp 0x7fff76c13a10 sp 0x7fff76c13a08
+READ of size 1 at 0x50300000e091 thread T0
+SCARINESS: 12 (1-byte-read-heap-buffer-overflow)
+    #0 0x55b570e7d288 in pjmedia_rtcp_fb_parse_sli /src/pjsip/pjmedia/build/../src/pjmedia/rtcp_fb.c:716:40
+    #1 0x55b570e78d86 in LLVMFuzzerTestOneInput /src/pjsip/tests/fuzz/fuzz-crypto.c:14:3
+    #2 0x55b570d2b640 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #3 0x55b570d2ae65 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #4 0x55b570d2c635 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #5 0x55b570d2d425 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #6 0x55b570d1b736 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #7 0x55b570d47c62 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #8 0x7fe66961e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #9 0x55b570d0c8ad in _start (out/libfuzzer-address-x86_64/fuzz-crypto+0x6b8ad)
+
+DEDUP_TOKEN: pjmedia_rtcp_fb_parse_sli--LLVMFuzzerTestOneInput--fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long)
+0x50300000e091 is located 0 bytes after 17-byte region [0x50300000e080,0x50300000e091)
+allocated by thread T0 here:
+    #0 0x55b570e39bde in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:69:3
+    #1 0x55b570d49416 in operator new(unsigned long) cxa_noexception.cpp
+    #2 0x55b570d2ae65 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #3 0x55b570d2c635 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #4 0x55b570d2d425 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #5 0x55b570d1b736 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #6 0x55b570d47c62 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #7 0x7fe66961e082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+
+DEDUP_TOKEN: __interceptor_malloc--operator new(unsigned long)--fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*)
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/pjsip/pjmedia/build/../src/pjmedia/rtcp_fb.c:716:40 in pjmedia_rtcp_fb_parse_sli
+Shadow bytes around the buggy address:
+  0x50300000de00: fa fa fd fd fd fa fa fa fd fd fd fa fa fa fd fd
+  0x50300000de80: fd fd fa fa fd fd fd fd fa fa fd fd fd fd fa fa
+  0x50300000df00: fd fd fd fd fa fa fd fd fd fd fa fa fd fd fd fd
+  0x50300000df80: fa fa fd fd fd fd fa fa fd fd fd fa fa fa fd fd
+  0x50300000e000: fd fa fa fa fd fd fd fa fa fa fd fd fd fa fa fa
+=>0x50300000e080: 00 00[01]fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50300000e100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50300000e180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50300000e200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50300000e280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x50300000e300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==18==ABORTING
+MS: 1 EraseBytes-; base unit: 4cd9856ad7c56efd2a9d063617c57ba53555ea34
+0x62,0xce,0x0,0x1,0x5,0x0,0x48,0x48,0xb,0x0,0x0,0xb,0x0,0x0,0x0,0x3d,0x3d,
+b\316\000\001\005\000HH\013\000\000\013\000\000\000==
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-a2df3bf65a019459c4e5ed6955231ed969ea985f
+Base64: Ys4AAQUASEgLAAALAAAAPT0=
+stat::number_of_executed_units: 4088
+stat::average_exec_per_sec:     0
+stat::new_units_added:          23
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              34

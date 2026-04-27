@@ -1,0 +1,12 @@
+"project": "woff2"
+"proj_folder_name_in_docker": "woff2"
+"language": "c++"
+"sanitizer": "address"
+"commit": "0f4d304faa1c62994536dc73510305c7357da8d4"
+"of_target_name": "convert_woff2ttf_fuzzer_new_entry"
+"of_target_path": "/src/woff2/src/convert_woff2ttf_fuzzer_new_entry.cc"
+"index": 6
+"header_path": 
+  - "./include"
+  - "./src"
+  - "./brotli/c/include"

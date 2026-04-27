@@ -1,0 +1,10 @@
+"project": "pjsip"
+"language": "c"
+"sanitizer": "address"
+"commit": "cbccd497a9f6cf1e6bf7b72a92980e40cdbc7694"
+"of_target_name": "fuzz-crypto"
+"of_target_path": "/src/pjsip/tests/fuzz/fuzz-crypto.c"
+"index": 2
+"header_path": 
+  - "/src/pjsip/pjmedia/include"
+  - "/src/pjsip/pjlib/include" 

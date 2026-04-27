@@ -1,0 +1,10 @@
+venv/
+.venv/
+.vscode/
+__pycache__/
+results/
+results*/
+exp_4o/
+reproduce/
+output.txt
+output_*

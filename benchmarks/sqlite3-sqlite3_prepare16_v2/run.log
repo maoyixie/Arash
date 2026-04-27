@@ -1,0 +1,73 @@
+=================================================================
+==23==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000006293 at pc 0x558a34a67d67 bp 0x7ffe6ee5e410 sp 0x7ffe6ee5e408
+READ of size 1 at 0x502000006293 thread T0
+SCARINESS: 12 (1-byte-read-heap-buffer-overflow)
+    #0 0x558a34a67d66 in sqlite3Utf16ByteLen /src/sqlite3/bld/sqlite3.c:30177:7
+    #1 0x558a34a67d66 in sqlite3Prepare16 /src/sqlite3/bld/sqlite3.c:124968:28
+    #2 0x558a34a68160 in sqlite3_prepare16_v2 /src/sqlite3/bld/sqlite3.c:125004:8
+    #3 0x558a34a13c7e in LLVMFuzzerTestOneInput /src/sqlite3/test/ossfuzz.cpp:20:5
+    #4 0x558a348c6520 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #5 0x558a348c5d45 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #6 0x558a348c7515 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #7 0x558a348c8305 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #8 0x558a348b6616 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #9 0x558a348e2b42 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #10 0x7ffa965ae082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #11 0x558a348a778d in _start (out/libfuzzer-address-x86_64/ossfuzz+0x21c78d)
+
+DEDUP_TOKEN: sqlite3Utf16ByteLen--sqlite3Prepare16--sqlite3_prepare16_v2
+0x502000006293 is located 0 bytes after 3-byte region [0x502000006290,0x502000006293)
+allocated by thread T0 here:
+    #0 0x558a349d4abe in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:69:3
+    #1 0x558a348e42f6 in operator new(unsigned long) cxa_noexception.cpp
+    #2 0x558a348c5d45 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #3 0x558a348c7515 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #4 0x558a348c8305 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #5 0x558a348b6616 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #6 0x558a348e2b42 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #7 0x7ffa965ae082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+
+DEDUP_TOKEN: __interceptor_malloc--operator new(unsigned long)--fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*)
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/sqlite3/bld/sqlite3.c:30177:7 in sqlite3Utf16ByteLen
+Shadow bytes around the buggy address:
+  0x502000006000: fa fa fa fa fa fa fd fd fa fa fd fa fa fa 04 fa
+  0x502000006080: fa fa fd fd fa fa 00 00 fa fa fa fa fa fa fa fa
+  0x502000006100: fa fa fa fa fa fa 04 fa fa fa fd fd fa fa fa fa
+  0x502000006180: fa fa fd fd fa fa fd fd fa fa 02 fa fa fa fd fd
+  0x502000006200: fa fa fd fd fa fa fd fd fa fa 04 fa fa fa fa fa
+=>0x502000006280: fa fa[03]fa fa fa 00 fa fa fa fa fa fa fa fa fa
+  0x502000006300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fd fd
+  0x502000006380: fa fa 00 fa fa fa fa fa fa fa 03 fa fa fa fa fa
+  0x502000006400: fa fa fd fd fa fa fd fa fa fa fd fd fa fa fa fa
+  0x502000006480: fa fa fa fa fa fa 04 fa fa fa fa fa fa fa fa fa
+  0x502000006500: fa fa fd fd fa fa fa fa fa fa 04 fa fa fa fd fd
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==23==ABORTING
+MS: 3 CopyPart-InsertByte-ChangeBinInt-; base unit: 8d004ccfb2c7f7062b882865483ff7f4dc36e04e
+0xe2,0xd9,0x26,
+\342\331&
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-5e52d8439be6822dc0a20ddcd9857421b9e6c9a4
+Base64: 4tkm
+stat::number_of_executed_units: 32751
+stat::average_exec_per_sec:     1926
+stat::new_units_added:          622
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              100

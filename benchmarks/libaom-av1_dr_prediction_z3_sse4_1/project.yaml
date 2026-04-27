@@ -1,0 +1,11 @@
+"project": "libaom"
+"proj_folder_name_in_docker": "aom"
+"language": "c++"
+"sanitizer": "address"
+"commit": "6a1c55623805960d2a3ec0545e91263cf16441db"
+"of_target_name": "av1_dec_fuzzer"
+"of_target_path": "/src/aom/examples/av1_dec_fuzzer.cc"
+"index": 5
+"header_path":
+ - "/src/aom"
+ - "/work/build"

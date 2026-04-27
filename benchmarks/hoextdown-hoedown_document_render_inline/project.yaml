@@ -1,0 +1,10 @@
+"project": "hoextdown"
+"proj_folder_name_in_docker": "hoextdown"
+"language": "c++"
+"sanitizer": "address"
+"commit": "65c675e014a341d28cf9d8923885d65b870e55b9"
+"of_target_name": "hoedown_fuzzer"
+"of_target_path": "/src/hoextdown/test/hoedown_fuzzer.c"
+"index": 1
+"header_path":
+ - "src"

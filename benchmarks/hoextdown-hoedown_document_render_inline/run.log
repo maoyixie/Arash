@@ -1,0 +1,31 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==17==ERROR: AddressSanitizer: SEGV on unknown address (pc 0x55eb338cbe87 bp 0x7ffd6d4545f0 sp 0x7ffd6d4544c0 T0)
+==17==The signal is caused by a READ memory access.
+==17==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+SCARINESS: 20 (wild-addr-read)
+    #0 0x55eb338cbe87 in find_footnote_ref /src/hoextdown/src/document.c:309:13
+    #1 0x55eb338cbe87 in char_link /src/hoextdown/src/document.c:1423:8
+    #2 0x55eb338b9b51 in parse_inline /src/hoextdown/src/document.c:598:10
+    #3 0x55eb338b946c in hoedown_document_render_inline /src/hoextdown/src/document.c:4220:2
+    #4 0x55eb338adb64 in LLVMFuzzerTestOneInput /src/hoextdown/test/hoedown_fuzzer.c:74:5
+    #5 0x55eb33760490 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #6 0x55eb3375fcb5 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #7 0x55eb33761485 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #8 0x55eb33762275 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #9 0x55eb33750586 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #10 0x55eb3377cab2 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #11 0x7f4b05de1082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #12 0x55eb337416fd in _start (out/libfuzzer-address-x86_64/hoedown_fuzzer+0x556fd)
+
+DEDUP_TOKEN: find_footnote_ref--char_link--parse_inline
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /src/hoextdown/src/document.c:309:13 in find_footnote_ref
+==17==ABORTING
+MS: 1 CrossOver-; base unit: aef4242b6e9653368c86e642b364cebbc404f76d
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-4d381aabddc63c62a2fc46f1886eb0cbd6ed2438
+stat::number_of_executed_units: 109264
+stat::average_exec_per_sec:     7284
+stat::new_units_added:          3581
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              70

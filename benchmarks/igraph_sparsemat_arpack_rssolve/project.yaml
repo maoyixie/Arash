@@ -1,0 +1,10 @@
+"project": "igraph"
+"language": "c"
+"sanitizer": "address"
+"commit": "e2a3b7c6e26683e9bb5f6a07d4e380861bd40f93"
+"of_target_name": "read_graphdb"
+"of_target_path": "/src/igraph/fuzzing/read_graphdb.cpp"
+"index": 3
+"header_path": 
+  - "$SRC/igraph/build/include"
+  - "$SRC/igraph/include"

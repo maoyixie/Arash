@@ -1,0 +1,70 @@
+=================================================================
+==18==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000011bb0 at pc 0x55c82ca5aa79 bp 0x7ffd4b1229c0 sp 0x7ffd4b1229b8
+READ of size 8 at 0x502000011bb0 thread T0
+SCARINESS: 23 (8-byte-read-heap-buffer-overflow)
+    #0 0x55c82ca5aa78 in LLVMFuzzerTestOneInput /src/libxml2/fuzz/regexp.c:16:18
+    #1 0x55c82c90f410 in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:614:13
+    #2 0x55c82c90ec35 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #3 0x55c82c910415 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #4 0x55c82c9111a5 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #5 0x55c82c8fffeb in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #6 0x55c82c92b3c2 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #7 0x7f8905a17082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+    #8 0x55c82c8f286d in _start (out/libfuzzer-address-x86_64/regexp+0x1a886d)
+
+DEDUP_TOKEN: LLVMFuzzerTestOneInput--fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned long)--fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*)
+0x502000011bb6 is located 0 bytes after 6-byte region [0x502000011bb0,0x502000011bb6)
+allocated by thread T0 here:
+    #0 0x55c82ca1b1df in malloc /src/llvm-project/compiler-rt/lib/asan/asan_malloc_linux.cpp:68:3
+    #1 0x55c82cd5e253 in operator new(unsigned long) cxa_noexception.cpp
+    #2 0x55c82c90ec35 in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:516:7
+    #3 0x55c82c910415 in fuzzer::Fuzzer::MutateAndTestOne() /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:760:19
+    #4 0x55c82c9111a5 in fuzzer::Fuzzer::Loop(std::__Fuzzer::vector<fuzzer::SizedFile, std::__Fuzzer::allocator<fuzzer::SizedFile>>&) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerLoop.cpp:905:5
+    #5 0x55c82c8fffeb in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned long)) /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerDriver.cpp:914:6
+    #6 0x55c82c92b3c2 in main /src/llvm-project/compiler-rt/lib/fuzzer/FuzzerMain.cpp:20:10
+    #7 0x7f8905a17082 in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x24082) (BuildId: 0702430aef5fa3dda43986563e9ffcc47efbd75e)
+
+DEDUP_TOKEN: __interceptor_malloc--operator new(unsigned long)--fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned long, bool, fuzzer::InputInfo*, bool, bool*)
+SUMMARY: AddressSanitizer: heap-buffer-overflow /src/libxml2/fuzz/regexp.c:16:18 in LLVMFuzzerTestOneInput
+Shadow bytes around the buggy address:
+  0x502000011900: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fa
+  0x502000011980: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fd
+  0x502000011a00: fa fa fd fa fa fa fd fa fa fa fd fd fa fa fd fa
+  0x502000011a80: fa fa fd fa fa fa fd fa fa fa fd fa fa fa fd fa
+  0x502000011b00: fa fa fd fa fa fa fd fa fa fa fd fd fa fa fd fa
+=>0x502000011b80: fa fa fd fa fa fa[06]fa fa fa fa fa fa fa fa fa
+  0x502000011c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000011c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000011d00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000011d80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000011e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==18==ABORTING
+MS: 4 ChangeByte-EraseBytes-ShuffleBytes-EraseBytes-; base unit: c35cad8b418098550eba7f4aa074f629e56d5314
+0x0,0x0,0x61,0x20,0x0,0x61,
+\000\000a \000a
+artifact_prefix='/workspace/out/libfuzzer-address-x86_64/artifacts/'; Test unit written to /workspace/out/libfuzzer-address-x86_64/artifacts/crash-38032b1f6800fc7bd973a35c5b0972ad5f999a28
+Base64: AABhIABh
+stat::number_of_executed_units: 232
+stat::average_exec_per_sec:     0
+stat::new_units_added:          10
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              43
